@@ -1,0 +1,2 @@
+icon-github.svg, icon-scholar.svg, icon-linkedin.svg: Material Design Icons (https://pictogrammers.com/library/mdi/), Apache License 2.0.
+icon-twitter.svg: Font Awesome Free (https://fontawesome.com), icons licensed CC BY 4.0.

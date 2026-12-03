@@ -21,8 +21,17 @@ h1 { margin: 0 0 6px; font-size: 38px; font-weight: 500; line-height: 1.2; }
 .intro { display: flex; flex-wrap: wrap-reverse; gap: 20px 48px; align-items: center; }
 .bio { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .photo { flex: 0 0 210px; display: block; width: 210px; height: 210px; object-fit: cover; border-radius: 6px; }
-.profiles { display: flex; flex-wrap: wrap; column-gap: 22px; margin: -8px 0; }
-.profiles a { display: inline-block; padding: 10px 0; }
+.profiles { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: -8px -10px; }
+.profiles a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #5b5664; transition: color .15s ease; }
+.profiles a:hover, .profiles a:focus-visible { color: #146ebe; text-decoration: none; }
+.ico { display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ico-github { --m: url(assets/icon-github.svg); }
+.ico-scholar { --m: url(assets/icon-scholar.svg); }
+.ico-linkedin { --m: url(assets/icon-linkedin.svg); }
+.ico-twitter { --m: url(assets/icon-twitter.svg); width: 19px; height: 19px; }
+.applying { color: #146ebe; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .profiles a { transition: none; } }
 main { display: flex; flex-direction: column; gap: 20px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .tab { font-family: Arial, Helvetica, sans-serif; font-size: 25px; line-height: 1.2; background: none; border: 0; padding: 7px 0; min-height: 44px; color: #80858e; cursor: pointer; }
@@ -54,13 +63,16 @@ main { display: flex; flex-direction: column; gap: 20px; }
 <div class="intro">
 <div class="bio">
 <p>I'm a researcher in the <a href="https://people.csail.mit.edu/pulkitag/">Improbable AI Lab</a> at <a href="https://www.csail.mit.edu/">MIT CSAIL</a> working with <a href="https://people.csail.mit.edu/pulkitag">Pulkit Agrawal</a> on reinforcement learning and robotics.</p>
-<p>Previously, I was a machine learning scientist at Soft Robotics, where I built perception and manipulation systems for high-throughput industrial robots. Before that, I studied computer science and physics at Boston College, where I worked with <a href="https://www.jbento.info/">José Bento</a> on structured statistical inference and with <a href="https://bc.edu/bc-web/schools/morrissey/departments/physics/labs/Zeljkovic-Lab.html">Ilija Zeljkovic</a> on nanoscale electronic phenomena in quantum materials.</p>
-<p>I'm applying to PhD programs for Fall 2027.</p>
+<p>Previously, I was a machine learning scientist at Soft Robotics, where I worked on perception and reliable manipulation for high-speed industrial robotics. Before that, I did my undergraduate studies in computer science and physics at Boston College, where I worked with <a href="https://www.jbento.info/">José Bento</a> on structured statistical inference and with <a href="https://bc.edu/bc-web/schools/morrissey/departments/physics/labs/Zeljkovic-Lab.html">Ilija Zeljkovic</a> on nanoscale electronic phenomena in quantum materials.</p>
+<p class="applying">I'm applying to PhD programs for Fall 2027.</p>
 </div>
 <img class="photo" src="assets/profile.jpg" alt="John Marangola in the lab, with two robot arms behind him" width="210" height="210">
 </div>
 <nav class="profiles" aria-label="Profiles">
-<a href="https://github.com/jmarangola">Github</a>
+<a href="https://github.com/jmarangola" title="GitHub"><span class="ico ico-github" aria-hidden="true"></span><span class="sr">GitHub</span></a>
+<a href="https://scholar.google.com/citations?user=oTKICRMAAAAJ&amp;hl=en" title="Google Scholar"><span class="ico ico-scholar" aria-hidden="true"></span><span class="sr">Google Scholar</span></a>
+<a href="https://www.linkedin.com/in/johnmarangola/" title="LinkedIn"><span class="ico ico-linkedin" aria-hidden="true"></span><span class="sr">LinkedIn</span></a>
+<a href="https://x.com/JohnMarangola" title="X (Twitter)"><span class="ico ico-twitter" aria-hidden="true"></span><span class="sr">X (Twitter)</span></a>
 </nav>
 <div>jmgola@mit.edu</div>
 </header>
@@ -81,8 +93,20 @@ main { display: flex; flex-direction: column; gap: 20px; }
 <p><strong>John Marangola</strong>, <a href="https://tonibronars.github.io/">Antonia Bronars</a>, <a href="https://younghyopark.me/">Younghyo Park</a>, <a href="https://www.linkedin.com/in/stephen-d-r-andrews/">Stephen Andrews</a>, <a href="https://kushal2000.github.io/">Kushal Kedia</a>, <a href="https://people.csail.mit.edu/pulkitag">Pulkit Agrawal</a></p>
 <p>Under Review, 2026</p>
 <div class="paper-links">
-
+<a href="https://jmarangola.github.io/one-phase-visual-rl">project page</a>
+<span class="sep" aria-hidden="true">·</span>
+<a href="https://arxiv.org/abs/2611.31588">paper</a>
+<span class="sep" aria-hidden="true">·</span>
+<button type="button" class="bib-toggle" aria-expanded="false" aria-controls="bib-onephase">bibtex</button>
 </div>
+<pre class="bib" id="bib-onephase" hidden>@misc{marangola2026onephase,
+  title={One Phase Is Enough: Sim-to-Real Transfer with Direct Visual Reinforcement Learning},
+  author={Marangola, John and Bronars, Antonia and Park, Younghyo and Andrews, Stephen and Kedia, Kushal and Agrawal, Pulkit},
+  year={2026},
+  eprint={2611.31588},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2611.31588}
+}</pre>
 </div>
 </article>
 <article class="paper">

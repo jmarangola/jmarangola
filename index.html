@@ -50,10 +50,8 @@ h1 { margin: 0 0 6px; font-size: 38px; font-weight: 500; line-height: 1.2; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .profiles a { transition: none; } }
 main { display: flex; flex-direction: column; gap: 20px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0 28px; }
-.tab, .bib-toggle { -webkit-appearance: none; appearance: none; border-radius: 0; touch-action: manipulation; }
-.tab { font-family: Arial, Helvetica, sans-serif; font-size: 25px; line-height: 1.2; background: none; border: 0; padding: 7px 0; min-height: 44px; color: #80858e; cursor: pointer; }
-.tab[aria-selected="true"] { color: #150c21; }
+.section-title { margin: 0; padding: 7px 0; font-family: Arial, Helvetica, sans-serif; font-size: 25px; font-weight: 400; line-height: 1.2; color: #150c21; }
+.bib-toggle { -webkit-appearance: none; appearance: none; border-radius: 0; touch-action: manipulation; }
 .papers { display: flex; flex-direction: column; gap: 36px; }
 .paper { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; }
 .thumb { flex: 0 0 210px; width: 210px; border-radius: 8px; overflow: hidden; isolation: isolate; }
@@ -68,7 +66,6 @@ main { display: flex; flex-direction: column; gap: 20px; }
 .sep { margin: 0 10px; }
 .bib { margin: 8px 0 0; padding: 10px 12px; background: #f5f6f8; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .footnote { font-size: 13px; color: #5f6b76; }
-.engineering { min-height: 240px; }
 [hidden] { display: none !important; }
 @media (max-width: 680px) {
   .page { padding-top: 48px; padding-bottom: max(48px, env(safe-area-inset-bottom)); gap: 36px; }
@@ -116,12 +113,9 @@ main { display: flex; flex-direction: column; gap: 20px; }
 </header>
 
 <main>
-<div class="tabs" role="tablist">
-<button type="button" class="tab" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="true">Research</button>
-<button type="button" class="tab" role="tab" id="tab-engineering" aria-controls="panel-engineering" aria-selected="false">Engineering</button>
-</div>
+<h2 class="section-title" id="research">Research</h2>
 
-<section class="papers" id="panel-research" role="tabpanel" aria-labelledby="tab-research">
+<section class="papers" aria-labelledby="research">
 <article class="paper">
 <div class="thumb">
 <video autoplay loop muted playsinline preload="metadata" poster="assets/one-phase.jpg" width="640" height="480" style="aspect-ratio: 640 / 480" aria-label="Robot arm pushing a T-shaped block to a target and inserting a block into a cube, running visual policies trained in simulation"><source src="assets/one-phase.mp4" type="video/mp4"></video>
@@ -342,24 +336,11 @@ main { display: flex; flex-direction: column; gap: 20px; }
 </article>
 <p class="footnote">* Equal contribution</p>
 </section>
-
-<section class="engineering" id="panel-engineering" role="tabpanel" aria-labelledby="tab-engineering" hidden>
-</section>
 </main>
 
 </div>
 <script>
 (function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    });
-  });
   Array.prototype.slice.call(document.querySelectorAll('.bib-toggle')).forEach(function (btn) {
     btn.addEventListener('click', function () {
       var pre = document.getElementById(btn.getAttribute('aria-controls'));
